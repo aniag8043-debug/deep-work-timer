@@ -1,0 +1,7 @@
+# robots.txt — Tool 08 2027 Deep Work & Pomodoro Session Log (served at /deep-work-timer/robots.txt)
+# Crawlers read the host-level file at https://aniag8043-debug.github.io/robots.txt for this host;
+# this copy documents the tool's own sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://aniag8043-debug.github.io/deep-work-timer/sitemap.xml
