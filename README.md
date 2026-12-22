@@ -83,6 +83,26 @@ A zero-cost, zero-server micro web tool: everything is client-side JavaScript (n
 python3 publish_deep_work_timer.py   # reads $GITHUB_NAENGSUSTUDIO_PAT (vault) — never printed
 ```
 
-## QA log
+## QA log (2026-12-23, live browser + DOM)
 
-_To be filled after live browser QA._
+- **i18n**: `en` 237 keys = `ko` 237 keys (0 diff); HTML `data-i18n*` keys 157 + JS `ui[...]` keys 85 → missing 0 in either language. `esprima` parse OK.
+- **Timer (25/5)**: Start → 24:57 after ~3.8 s, Running chip, Start disabled / Pause enabled; Pause at 24:46 → Paused; reload restores the paused countdown at 24:46 from `localStorage` (never auto-runs after reopening).
+- **Focus completion (custom 1 / 1)**: focus block ended at 01:00 → session logged automatically as `12/23 03:10 · 1 min · Writing · Draft the 2027 Q1 plan`; phase switched to **Break** and the break auto-started (`00:56`, Running); toast `Focus session logged · 1 min`; Today 1h 40m → 1h 41m, 4 sessions, week 3h 21m, Writing 3 sessions. Break end → phase **Focus** `01:00` `Ready` (not running), toast `Break over — ready for the next focus.` Both completions call `playChime()` (Web Audio `OscillatorNode` + `GainNode`, 3-note focus / 2-note break sequence); Sound toggle OFF → `🔕 Sound OFF` + toast, ON → test chime + toast `Sound on — chime tested.`
+- **Presets & custom**: 90/20 click → clock `90:00`, inputs 90 / 20, `mode=ultradian`, toast `Timer preset: 90 / 20 · Ultradian`; editing a length switches `mode=custom` and resets the timer to the start of a focus block.
+- **Sample day (EN, Wed Dec 23 2026)**: 6 sessions · Today `1h 40m` (83% of 2h) · This week `3h 20m` · Sessions today `3` · Streak `3 d` · avg `33 min`; bars Mon 75 / Tue 25 / Wed 100 (today highlighted); **Focus by tag** Writing 2 · 1h 40m · 50%, Deep work 2 · 50 min · 25%, Learning 2 · 50 min · 25%; **Top distractions** Phone ping 3× 50%, Slack message 2× 33%, Quick coffee 1× 17% (6 logged); Session log Total 200. KO sample mirrors it (`1시간 40분`, `3시간 20분`, `3일`, `평균 세션 33분`).
+- **Tags**: `+ Add tag` → 6 / 8 (new row focused); renamed to `Client A`; selected radio → timer meta `Tag: Client A`; manual `+ Log a session` logged under Client A; deleting the tag folded its session into the `No tag` bucket, active tag fell back to the first tag, count 5 / 8.
+- **Distraction log**: added `Email ding` → list updated and Top 3 showed `Email ding 1× 14%` (7 logged); remove-one (`×`) → back to 6 logged, Quick coffee returned to #3.
+- **Reset**: confirm dialog (`Clear every session, tag and distraction and start again?`) → blank sheet, localized default tags, 25 / 5, 120 min target, and preset pressed-state corrected to 25 / 5.
+- **EN ↔ 한 toggle**: 271–273 DOM lines swapped per toggle; title/meta description, `<html lang>`, sheet language tag and every static label switch; user data (tags, sessions, distractions) stays as typed.
+- **Export JSON** (4,746 B): `tool, exportedAt, lang, date, focusGoal, dailyTargetMin, timer, stats, week (7 days), tags, focusByTag, sessions, distractionTop3, distractions` — e.g. `stats.todayMin 102`, `todaySessions 5`, `weekMin 202`, `avgSessionMin 25`, `streakDays 3`, `timer.mode "custom"`, `focusMin 1`, `breakMin 1`, `remainingSec 60`, `soundOn true`.
+- **Export CSV** (1,827 B, UTF-8 BOM, 55 lines): summary block (14 rows) + week block + focus_by_tag + sessions (8 rows) + distractions_top3 (3) + distractions_all (7) + blank-line section separators.
+- **Print / PDF**: KO sample 211,464 B → **1 page** (594.96 × 841.92 pt, A4 portrait); EN sample 96,250 B → **1 page**. Rendered page-1 PNGs reviewed (header, 4 KPIs, weekly SVG chart, tag table, distraction Top 3, session table, footer fit one page).
+- **Layout**: 1920 px — `innerWidth 1920`, `document.scrollWidth 1905` (no horizontal overflow). Mobile 390 px (same-origin iframe wrapper, removed afterwards) — `innerWidth 390`, `docScrollWidth 390`; the sheet's two columns collapse to one; Session log table sits in `.table-scroll` (client 316 / scroll 460) with `Swipe the table sideways →` hint.
+- **Links**: 47 `href`s (41 external) — all external links carry `utm_source=webtool8&utm_medium=organic` except the canonical URL and the YouTube channel; `LAUNCH50` 14, Gumroad 8, Amazon 6 (2 ASINs: `B0HX4DQXVJ` · `B0HX4LBDPH`), Etsy 7 (all `naengsustudio.etsy.com`, listing `4646254691`), hub 7; `www.` Etsy links **0** · paid Notion product-id fragment **0** · KDP titles under review **0** mentions; 2 script tags (JSON-LD + app.js), third-party resource requests **0**.
+- **Ad slots**: `#ad-slot-top`, `#ad-slot-side`, `#ad-slot-inline` present and empty → computed `display:none`; no ad script loaded.
+- **Fixed during QA**: (1) timer mini-stats label `sessions today` overflowed its cell → label `today` / `오늘` + wrap allowed; (2) tag table squeezed `Deep work` onto two lines → sheet columns `1.3fr / 0.9fr`, share bar 20 px, tighter cell padding; (3) preset `aria-pressed` stayed on the old preset after Reset → `syncPresetButtons()` added to `renderAll()`; (4) cache-bust `app.js?v=2`.
+- **Screenshots** (`screenshots/`, `read_file` reviewed): desktop EN top, builder, sheet, resources, resources2, books, footer; desktop KO top, builder, sheet; mobile 390 EN top, controls, timer, sheet, resources; print EN & KO PDF + page-1 PNG.
+
+## Commits (main)
+
+`2175223f6b` initial deploy → `d4f211e875` QA fixes (labels · tag table · preset pressed-state) → `a056902e76` `app.js?v=2` → `bd292d369b` temporary `qa-mobile.html` → `3a3c3457ca` remove `qa-mobile.html` (**HEAD**, verified 404).
