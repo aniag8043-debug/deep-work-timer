@@ -210,7 +210,7 @@
         'timer.todayLabel': 'Today’s focus',
         'timer.todaySub': 'of {t} target · {p}%',
         'timer.meta': '{f} / {b} · Tag: {tag} · {n} sessions today',
-        'timer.statSessions': 'sessions today',
+        'timer.statSessions': 'today',
         'timer.statWeek': 'this week',
         'timer.statStreak': 'streak',
         'timer.nowLabel': 'Now',
@@ -476,7 +476,7 @@
         'timer.todayLabel': '오늘 집중',
         'timer.todaySub': '목표 {t} 중 · {p}%',
         'timer.meta': '{f} / {b} · 태그: {tag} · 오늘 {n}세션',
-        'timer.statSessions': '오늘 세션',
+        'timer.statSessions': '오늘',
         'timer.statWeek': '이번 주',
         'timer.statStreak': '연속',
         'timer.nowLabel': '지금',
@@ -1378,6 +1378,7 @@
     updateStats();
     updatePreviewMeta();
     updateTimerUI();
+    syncPresetButtons();
   }
 
   /* ============================================================
