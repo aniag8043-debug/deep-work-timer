@@ -105,4 +105,4 @@ python3 publish_deep_work_timer.py   # reads $GITHUB_NAENGSUSTUDIO_PAT (vault) �
 
 ## Commits (main)
 
-`2175223f6b` initial deploy → `d4f211e875` QA fixes (labels · tag table · preset pressed-state) → `a056902e76` `app.js?v=2` → `bd292d369b` temporary `qa-mobile.html` → `3a3c3457ca` remove `qa-mobile.html` (**HEAD**, verified 404).
+`2175223f6b` initial deploy → `d4f211e875` QA fixes (labels · tag table · preset pressed-state) → `a056902e76` `app.js?v=2` → `bd292d369b` temporary `qa-mobile.html` → `3a3c3457ca` remove `qa-mobile.html` (verified 404) → final README QA-log commit.
